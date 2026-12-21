@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1800" height="980" viewBox="0 0 1800 980" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+<title id="title">CircuitMind AI 系统架构</title>
+<desc id="desc">浏览器和 Node.js 服务共同引用计算引擎和知识库。电路及答题记录保存在浏览器，配置密钥后由本机服务按需访问兼容 OpenAI 的大语言模型。</desc>
+<defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#145BCC"/></marker>
+  <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#007B70"/></marker>
+  <style>
+    text { fill:#172E48; font-size:38px; font-weight:500 }
+    .title { fill:#FFF; font-size:46px; font-weight:600 }
+    .tech { fill:#FFF; font-size:34px; font-weight:500; text-anchor:end }
+    .mark { font-size:39px; font-weight:600 }
+    .code { font-family:Menlo,Consolas,monospace; font-size:35px; fill:#244260; text-anchor:end }
+    .label { font-size:35px; font-weight:600; text-anchor:middle }
+    .sub { font-size:35px; font-weight:400; fill:#38536C }
+    .blue { fill:#124EAF }
+    .green { fill:#006D63 }
+    .route { fill:none; stroke:#145BCC; stroke-width:5; marker-end:url(#blue) }
+    .optional { fill:none; stroke:#007B70; stroke-width:5; marker-end:url(#green) }
+  </style>
+</defs>
+<rect width="1800" height="980" fill="#FFF"/>
+<!-- Front-end -->
+<rect x="24" y="24" width="720" height="536" fill="#F7FAFF" stroke="#92B7EC" stroke-width="3"/>
+<rect x="22.5" y="22.5" width="723" height="110" fill="#135AC8"/>
+<text x="58" y="94" class="title">浏览器</text>
+<text x="708" y="91" class="tech">React · TypeScript · Vite</text>
+<text x="60" y="212" class="mark">SVG 实验台与虚拟示波器</text>
+<text x="60" y="288" class="sub">知识图谱、智能助教、考试中心</text>
+<path d="M60 349H708" stroke="#C1D4EF" stroke-width="3"/>
+<text x="60" y="431" class="mark blue">浏览器存储</text>
+<text x="708" y="428" class="code">localStorage</text>
+<text x="60" y="502" class="sub">保存电路、错题与历史成绩</text>
+<!-- Server -->
+<rect x="1056" y="24" width="720" height="536" fill="#F7FAFF" stroke="#A9BED6" stroke-width="3"/>
+<rect x="1054.5" y="22.5" width="723" height="110" fill="#162F4C"/>
+<text x="1092" y="94" class="title">本机服务</text>
+<text x="1740" y="91" class="tech">Node.js · HTTP</text>
+<text x="1092" y="207" class="mark">管理密钥，校验工具调用参数</text>
+<path d="M1092 248H1740" stroke="#C9D6E7" stroke-width="3"/>
+<text x="1092" y="315">电路求解</text><text x="1740" y="313" class="code">solve_circuit</text>
+<text x="1092" y="380">参数扫描</text><text x="1740" y="378" class="code">sweep_parameter</text>
+<text x="1092" y="445">知识检索</text><text x="1740" y="443" class="code">search_knowledge</text>
+<text x="1092" y="510">练习生成</text><text x="1740" y="508" class="code">generate_practice</text>
+<!-- Request/response and shared module imports -->
+<path class="route" d="M748 240H1048"/>
+<text x="900" y="207" class="label blue">电路与提问</text>
+<path class="route" d="M1052 403H752"/>
+<text x="900" y="370" class="label blue">讲解与记录</text>
+<path class="route" d="M96 563V700"/>
+<text x="276" y="644" class="label blue">本地直接调用</text>
+<path class="route" d="M1130 563V639H686V700"/>
+<text x="906" y="612" class="label blue">复用求解器和知识库</text>
+<path class="optional" d="M1285 563V700"/>
+<text x="1365" y="644" class="label green">请求</text>
+<path class="optional" d="M1712 704V567"/>
+<text x="1596" y="644" class="label green">模型响应</text>
+<!-- Shared and optional capabilities -->
+<rect x="24" y="708" width="920" height="248" fill="#ECF4FF" stroke="#649AE2" stroke-width="3"/>
+<text x="60" y="782" class="mark blue">共享模块</text><text x="908" y="780" class="code">engine.ts · topics.ts</text>
+<text x="60" y="854">改进节点电压法、波形计算与测量</text>
+<text x="60" y="918" class="sub">知识点、公式与实验索引</text>
+<rect x="994" y="708" width="782" height="248" fill="#ECFAF7" stroke="#47AFA0" stroke-width="3"/>
+<text x="1030" y="782" class="mark green">兼容 OpenAI 的模型服务（可选）</text>
+<text x="1030" y="854">Chat Completions 接口</text>
+<text x="1030" y="918" class="sub">返回工具调用请求或文字回答</text>
+</svg>

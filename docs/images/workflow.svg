@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="980" viewBox="0 0 1800 980" font-family="PingFang SC, Hiragino Sans GB, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">从搭建电路到复习错题的学习流程</title>
+<desc id="desc">检查连接与参数，异常时返回编辑。求解直流电路后可根据模型配置选择查看本地计算步骤或请求助教调用工具讲解。随后观察波形，完成练习、批改、学情分析与错题重练。</desc>
+<defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#145BCC"/></marker>
+  <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#007B70"/></marker>
+  <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506680"/></marker>
+  <style>
+    text { text-anchor:middle; fill:#142F50; font-size:41px; font-weight:600 }
+    .details { font-size:34px; font-weight:400; fill:#38536C }
+    .label { font-size:35px; font-weight:600; fill:#1758B8 }
+    .reverse { fill:#FFF }
+    .blue { fill:#134EA8 }
+    .green { fill:#006D63 }
+    .gray { fill:#455D76 }
+    .step { fill:#F7FAFF; stroke:#94B3D8; stroke-width:3 }
+    .decision { fill:#ECF4FF; stroke:#5795E2; stroke-width:4 }
+    .model { fill:#E9F9F6; stroke:#41A796; stroke-width:3 }
+    .link { fill:none; stroke:#145BCC; stroke-width:5; marker-end:url(#blue) }
+    .optional { fill:none; stroke:#007B70; stroke-width:5; marker-end:url(#green) }
+    .retry { fill:none; stroke:#506680; stroke-width:5; marker-end:url(#gray) }
+  </style>
+</defs>
+<rect width="1800" height="980" fill="#FFF"/>
+<!-- DC experiment -->
+<rect x="24" y="51" width="340" height="170" fill="#135AC8"/>
+<text x="194" y="122" class="reverse">编辑电路</text>
+<text x="194" y="181" class="details reverse">加载预设或连线</text>
+<path class="decision" d="M670 16L894 136L670 256L446 136Z"/>
+<text x="670" y="123">参数与连线</text><text x="670" y="177">有效？</text>
+<rect x="986" y="51" width="340" height="170" class="step"/>
+<text x="1156" y="122">节点求解</text>
+<text x="1156" y="181" class="details">建立并求解方程</text>
+<rect x="1410" y="51" width="366" height="170" class="step"/>
+<text x="1593" y="122">读取仪表</text>
+<text x="1593" y="181" class="details">电压、电流、功率</text>
+<path class="link" d="M364 136H438"/>
+<path class="link" d="M896 136H978"/><text x="939" y="105" class="label">是</text>
+<path class="retry" d="M670 258V306H194V228"/><text x="417" y="281" class="label gray">否，按提示修改</text>
+<path class="link" d="M1328 136H1402"/>
+<path class="link" d="M1593 223V350"/>
+<!-- Explanation paths -->
+<path class="decision" d="M1593 357L1790 524L1593 691L1396 524Z"/>
+<text x="1593" y="511">已配置</text><text x="1593" y="565">模型？</text>
+<rect x="560" y="340" width="602" height="154" class="step"/>
+<text x="861" y="405" class="blue">离线计算</text>
+<text x="861" y="461" class="details">查看本地求解步骤与功率校验</text>
+<rect x="560" y="550" width="602" height="154" class="model"/>
+<text x="861" y="615" class="green">智能助教</text>
+<text x="861" y="671" class="details">调用工具，结合计算结果讲解</text>
+<path class="link" d="M1522 417H1170"/><text x="1338" y="389" class="label">否</text>
+<path class="optional" d="M1517 627H1170"/><text x="1338" y="600" class="label green">是</text>
+<path d="M558 417H461V522" stroke="#145BCC" stroke-width="5" fill="none"/>
+<path d="M558 627H461V522" stroke="#007B70" stroke-width="5" fill="none"/>
+<circle cx="461" cy="522" r="9" fill="#145BCC"/>
+<path class="link" d="M461 522H372"/>
+<rect x="24" y="437" width="340" height="170" class="step"/>
+<text x="194" y="508">观察波形</text>
+<text x="194" y="567" class="details">调频、调幅、测量</text>
+<path class="link" d="M194 609V778"/>
+<!-- Assessment -->
+<rect x="24" y="786" width="340" height="170" class="step"/>
+<text x="194" y="857">考试训练</text>
+<text x="194" y="916" class="details">内置题或 AI 题</text>
+<rect x="486" y="786" width="340" height="170" class="step"/>
+<text x="656" y="857">自动批改</text>
+<text x="656" y="916" class="details">核对答案与解析</text>
+<rect x="948" y="786" width="340" height="170" class="step"/>
+<text x="1118" y="857">学情分析</text>
+<text x="1118" y="916" class="details">查看知识掌握度</text>
+<rect x="1410" y="786" width="366" height="170" fill="#162F4C"/>
+<text x="1593" y="857" class="reverse">错题重练</text>
+<text x="1593" y="916" class="details reverse">复习相关知识点</text>
+<path class="link" d="M366 871H478"/>
+<path class="link" d="M828 871H940"/>
+<path class="link" d="M1290 871H1402"/>
+</svg>
