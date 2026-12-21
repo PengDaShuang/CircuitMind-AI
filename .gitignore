@@ -1,0 +1,23 @@
+# 本地配置及凭据
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.npmrc
+
+# 依赖、编译产物与测试输出
+node_modules/
+dist/
+coverage/
+test-results/
+*.tsbuildinfo
+*.log
+
+# 操作系统和编辑器
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
